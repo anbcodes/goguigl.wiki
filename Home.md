@@ -8,7 +8,7 @@ First you need to get the library. Use `go get github.com/anbcodes/goguigl` it s
 
 then download this 
 
-<a href="https://raw.githubusercontent.com/anbcodes/goguigl/master/examples/font/font.png" target="_blank">font file</a>
+[font file](https://raw.githubusercontent.com/anbcodes/goguigl/master/examples/font/font.png)
 
 Then you need to make a file and put the following code into it 
 ``` golang
