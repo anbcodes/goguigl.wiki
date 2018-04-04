@@ -25,7 +25,6 @@ func windowSizeCallback(w *glfw.Window, wd, ht int) {
 	gl.Viewport(0, 0, int32(fwidth), int32(fheight))
 }
 
-}
 func main() {
 	runtime.LockOSThread()
 	w := gui.InitGlfw()
@@ -60,3 +59,68 @@ import (
 )
 ```
 This imports the library and OpenGL and GLFW.
+
+``` golang
+func windowSizeCallback(w *glfw.Window, wd, ht int) {
+	fwidth, fheight := gui.FramebufferSize(w)
+	gl.Viewport(0, 0, int32(fwidth), int32(fheight))
+}
+```
+this lets the window change size
+``` golang
+func main() {
+	runtime.LockOSThread()
+	w := gui.InitGlfw()
+	gui.InitOpenGL()
+	w.SetSizeCallback(windowSizeCallback)
+	screen := gui.NewScreen(w)
+	screen.InitGui("font/font.png", "font/font.json", "button.png", "")
+	guimousebuttoncallback := screen.MouseButtonCallback()
+	guicursorposcallback := screen.CursorPosCallback()
+	w.SetMouseButtonCallback(guimousebuttoncallback)
+	w.SetCursorPosCallback(guicursorposcallback)
+	for {
+		gl.Clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT)
+		screen.Update()
+		glfw.PollEvents()
+		w.SwapBuffers()
+	}
+}
+```
+this is the main function where you set up OpenGL, GLFW and goguigl. first you set your runtime with 
+```golang
+runtime.LockOSThread()
+```
+I really don't know why you need this but it does not work without it.
+goguigl has some functions to help with setting up openGL and GLFW.
+```golang
+w := gui.InitGlfw()
+gui.InitOpenGL()
+w.SetSizeCallback(windowSizeCallback)
+```
+`w` is the window which you will use for creating your screen struct like this
+``` golang
+screen := gui.NewScreen(w)
+```
+this make a screen struct then you need to init goguigl.
+``` golang
+screen.InitGui("extras/font/font.png", "extras/font/font.json", "extras/button.png", "entrypath (entry is not done yet")
+
+```
+this gives tells the gui what to use for the font and button. these will work because you downloaded and unzipped the file but you can also make your own. 
+``` golang
+guimousebuttoncallback := screen.MouseButtonCallback()
+guicursorposcallback := screen.CursorPosCallback()
+w.SetMouseButtonCallback(guimousebuttoncallback)
+w.SetCursorPosCallback(guicursorposcallback)
+```
+this sets the callbacks if you want to do your own stuff with the callbacks go here
+``` golang
+for {
+  gl.Clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT)
+  screen.Update()
+  glfw.PollEvents()
+  w.SwapBuffers()
+	}
+```
+this is your loop that calls `screen.update()` and the other openGL and GLFW things and now go into the directory and run `go run filename.go` in the terminal and your done.
