@@ -6,9 +6,9 @@
 
 First you need to get the library. Use `go get github.com/anbcodes/goguigl` it should give you no output.
  
-then make a directory and put and unzip [this](https://github.com/anbcodes/goguigl/blob/master/examples/extras.zip) in it
+Then make a directory and unzip [this](https://github.com/anbcodes/goguigl/blob/master/examples/extras.zip) in it.
 
-Then you need to make a file and put the following code into it 
+Then you need to make a file and put the following code into it.
 ``` golang
 package main
 
@@ -67,7 +67,7 @@ func windowSizeCallback(w *glfw.Window, wd, ht int) {
 	gl.Viewport(0, 0, int32(fwidth), int32(fheight))
 }
 ```
-this lets the window change size
+This lets the window change size.
 ***
 
 ``` golang
@@ -91,12 +91,12 @@ func main() {
 }
 ```
 
-this is the main function where you set up OpenGL, GLFW and goguigl. first you set your runtime with 
+This is the main function where you set up OpenGL, GLFW and goguigl. First you set your runtime with
 ```golang
 runtime.LockOSThread()
 ```
 I really don't know why you need this but it does not work without it.
-goguigl has some functions to help with setting up openGL and GLFW.
+Goguigl has some functions to help with setting up openGL and GLFW. You don't have to do this if you already are doing something like it but these will help.
 ```golang
 w := gui.InitGlfw()
 gui.InitOpenGL()
@@ -111,7 +111,7 @@ this make a screen struct then you need to init goguigl.
 screen.InitGui("extras/font/font.png", "extras/font/font.json", "extras/button.png", "entrypath (entry is not done yet")
 
 ```
-this gives tells the gui what to use for the font and button. these will work because you downloaded and unzipped the file but you can also make your own. 
+This gives tells the gui what to use for the font and button. These will work because you downloaded and unzipped the file but you can also make your own. 
 ***
 
 ``` golang
@@ -120,7 +120,7 @@ guicursorposcallback := screen.CursorPosCallback()
 w.SetMouseButtonCallback(guimousebuttoncallback)
 w.SetCursorPosCallback(guicursorposcallback)
 ```
-this sets the callbacks if you want to do your own stuff with the callbacks go here
+This sets the callbacks if you want to do your own stuff with the callbacks go here.
 ***
 
 ``` golang
@@ -131,4 +131,4 @@ for {
   w.SwapBuffers()
 	}
 ```
-this is your loop that calls `screen.update()` and the other openGL and GLFW things and now go into the directory and run `go run filename.go` in the terminal and your done.
+This is your loop that calls `screen.update()` and the other openGL and GLFW things and now go into the directory and run `go run filename.go` in the terminal and your done.
