@@ -59,6 +59,7 @@ import (
 )
 ```
 This imports the library and OpenGL and GLFW.
+***
 
 ``` golang
 func windowSizeCallback(w *glfw.Window, wd, ht int) {
@@ -67,6 +68,8 @@ func windowSizeCallback(w *glfw.Window, wd, ht int) {
 }
 ```
 this lets the window change size
+***
+
 ``` golang
 func main() {
 	runtime.LockOSThread()
@@ -87,6 +90,7 @@ func main() {
 	}
 }
 ```
+
 this is the main function where you set up OpenGL, GLFW and goguigl. first you set your runtime with 
 ```golang
 runtime.LockOSThread()
@@ -108,6 +112,8 @@ screen.InitGui("extras/font/font.png", "extras/font/font.json", "extras/button.p
 
 ```
 this gives tells the gui what to use for the font and button. these will work because you downloaded and unzipped the file but you can also make your own. 
+***
+
 ``` golang
 guimousebuttoncallback := screen.MouseButtonCallback()
 guicursorposcallback := screen.CursorPosCallback()
@@ -115,6 +121,8 @@ w.SetMouseButtonCallback(guimousebuttoncallback)
 w.SetCursorPosCallback(guicursorposcallback)
 ```
 this sets the callbacks if you want to do your own stuff with the callbacks go here
+***
+
 ``` golang
 for {
   gl.Clear(gl.COLOR_BUFFER_BIT | gl.DEPTH_BUFFER_BIT)
