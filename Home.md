@@ -6,7 +6,7 @@
 
 First you need to get the library. Use `go get github.com/anbcodes/goguigl` it should give you no output.
  
-then make a directory and put and unzip [this](github.com/anbcodes/goguigl/raw/master/examples/extras.zip) in it
+then make a directory and put and unzip [this](https://github.com/anbcodes/goguigl/blob/master/examples/extras.zip) in it
 
 Then you need to make a file and put the following code into it 
 ``` golang
