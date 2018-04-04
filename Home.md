@@ -4,7 +4,7 @@
 
 ## **Getting Started**
 
-First you need to get the library. Use `go get github.com/anbcodes/goguigl` it should give you no output.
+First you need to get the package. Use `go get github.com/anbcodes/goguigl` it should give you no output.
  
 Then make a directory and unzip [this](https://github.com/anbcodes/goguigl/blob/master/examples/extras.zip) in it.
 
@@ -58,7 +58,7 @@ import (
 	"github.com/go-gl/glfw/v3.2/glfw"
 )
 ```
-This imports the library and OpenGL and GLFW.
+This imports the package and OpenGL and GLFW.
 ***
 
 ``` golang
@@ -102,11 +102,11 @@ w := gui.InitGlfw()
 gui.InitOpenGL()
 w.SetSizeCallback(windowSizeCallback)
 ```
-`w` is the window which you will use for creating your screen struct like this
+`w` is the window which you will use for creating your screen struct like this.
 ``` golang
 screen := gui.NewScreen(w)
 ```
-this make a screen struct then you need to init goguigl.
+This make a screen struct then you need to init goguigl.
 ``` golang
 screen.InitGui("extras/font/font.png", "extras/font/font.json", "extras/button.png", "entrypath (entry is not done yet")
 
